@@ -39,7 +39,10 @@ sul tuo PC: se metti `cerca-lavoro` sotto git, escludi quelle cartelle.
 
 ## La landing
 
-Pagina statica: si apre servendo la cartella `landing/` con un qualunque server locale, per esempio
+Online: https://fracabu.github.io/fletcher-skill/ (pubblicata da `.github/workflows/pages.yml` a ogni push
+che tocca `landing/`).
+
+Pagina statica: in locale si apre servendo la cartella `landing/` con un qualunque server locale, per esempio
 
 ```bash
 cd landing && python -m http.server 8000
