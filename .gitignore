@@ -1,0 +1,10 @@
+# stato di lavoro della skill di design (profili Chrome, screenshot, gate)
+landing/.taste-skill/
+landing/shots/
+node_modules/
+
+# dati personali dei casi: mai nel repository
+casi/
+**/dati/
+**/output/
+.env

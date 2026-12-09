@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="it" data-type="software" data-radius="soft" data-ground="sand" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fletcher: skill di Claude Code per trovare lavoro su misura</title>
+<meta name="description" content="Fletcher legge il profilo vero di una persona, trova chi assume adesso, verifica ogni contatto alla fonte e consegna contatti e messaggi in un PDF.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fletcher: skill di Claude Code per trovare lavoro su misura">
+<meta property="og:description" content="Contatti verificati alla fonte e messaggi pronti, in un PDF che il candidato tiene in mano.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fletcher: un arco, una freccia nel centro del bersaglio e il titolo «Skill per trovare lavoro su misura»">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#161c1a">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<!-- fonts served from this site (no request to Google): assets/fonts, SIL OFL 1.1 -->
+<link rel="preload" href="assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<style>
+:root {
+  --p-bg: #161c1a; --p-surface: #1f2725; --p-ink: #e3e2da; --p-muted: #8e948d;
+  --p-accent: #9fc7b8; --p-accent-ink: #161c1a; --p-action: #9fc7b8; --p-action-ink: #161c1a;
+  --p-inv-bg: #e3e2da; --p-inv-surface: #d3d2cb; --p-inv-ink: #161c1a; --p-inv-muted: #555a55;
+  --p-inv-accent: #161c1a; --p-inv-accent-ink: #e3e2da; --p-inv-action: #161c1a; --p-inv-action-ink: #e3e2da;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<style>
+/* views: every screen at least the viewport tall, its content centred in what the fixed bar leaves;
+   content taller than the screen makes the view grow, never cut. (.views wraps them so the kit's
+   fixed-height screens do not apply.) */
+.views > .view { position: relative; box-sizing: border-box; min-height: 100vh; min-height: 100svh;
+  padding: calc(var(--nav) + var(--s-6)) 0 var(--s-6); display: grid; align-content: center; }
+.views > .view > .wrap { height: auto; display: block; min-height: 0; }
+.view h2 { margin: 0; }
+.view .lede { margin: var(--s-4) 0 0; max-width: 46ch; color: color-mix(in oklab, var(--ink) 80%, var(--bg)); font-size: var(--t-lead); line-height: 1.5; }
+
+/* the hero: the headline, one line, the two actions and the shot on its stage */
+.hero-min .wrap { display: grid; justify-items: center; text-align: center; }
+.hero-min h1 { margin: 0; max-width: 16ch; font-size: clamp(40px, 6.2vw, 84px); line-height: 1.02; }
+.hero-min .hero__lead { margin: var(--s-5) 0 0; max-width: 44ch; font-size: var(--t-lead); line-height: 1.5; color: color-mix(in oklab, var(--ink) 82%, var(--bg)); }
+.hero-min .btn-row { margin-top: var(--s-6); justify-content: center; }
+.shot-stage { position: relative; width: 100%; margin-top: var(--s-6);
+  height: clamp(180px, calc(100svh - 500px), 440px); }
+@media (max-width: 639px) {
+  .hero-min .btn-row { width: 100%; }
+  .shot-stage { height: clamp(170px, calc(100svh - 560px), 300px); margin-top: var(--s-5); }
+}
+/* from 900px the stage is the whole hero: the bow in the left margin, the target in the right one, the
+   arrow across the headline (the canvas lies over the words and lets every click through) */
+@media (min-width: 900px) {
+  .hero-min .shot-stage { position: absolute; inset: 0; height: auto; margin: 0; z-index: 2; pointer-events: none; }
+  .hero-min .shot { inset: 0 3%; }
+}
+.shot3d { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.shot-stage.shot3d-on .shot { display: none; }
+
+/* the shot without WebGL: the bow, the arrow and the target in SVG; the arrow flies once on load,
+   and the resting state is the finished shot (reduced motion shows it) */
+.shot { position: absolute; inset: 0 8%; pointer-events: none; }
+.shot__bow, .shot__target { position: absolute; top: calc(50% - 110px); width: 146px; height: 220px; }
+.shot__bow { left: 0; } .shot__target { right: 0; }
+.shot__arrow { position: absolute; top: calc(50% - 10px); width: 100px; height: 20px; left: calc(100% - 140px); }
+.shot__limb { fill: none; stroke: #e3e2da; stroke-width: 6; stroke-linecap: round; d: path("M96 60 Q176 150 96 240"); }
+.shot__grip { fill: #e3e2da; }
+.shot__string { fill: none; stroke: #e3e2da; stroke-width: 1.5; d: path("M96 60 L96 150 L96 240"); }
+.shot__shaft { stroke: #e3e2da; stroke-width: 2.5; stroke-linecap: round; }
+.shot__head { fill: #e3e2da; }
+.shot__feather { fill: none; stroke-width: 3; stroke-linecap: round; }
+.shot__feather--a { stroke: #52cfa3; } .shot__feather--b { stroke: #e8452a; }
+@media (prefers-reduced-motion: no-preference) {
+  .shot__arrow { animation: shot-fly 2.4s .6s both; }
+  @keyframes shot-fly {
+    0% { left: 70px; opacity: 0; } 10% { opacity: 1; }
+    40% { left: 40px; animation-timing-function: cubic-bezier(.3,0,.9,.6); }
+    80%, 100% { left: calc(100% - 140px); opacity: 1; }
+  }
+}
+
+/* the three steps */
+.steps { list-style: none; margin: var(--s-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.steps li { display: grid; gap: var(--s-3); align-content: start; padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.steps img { width: 40px; height: 40px; }
+.steps img[src*="ui-"] { filter: invert(1) sepia(.15) brightness(.92); }
+.steps h3 { margin: var(--s-3) 0 0; font-size: 24px; }
+.steps p { margin: 0; color: color-mix(in oklab, var(--ink) 80%, var(--bg)); max-width: 32ch; }
+@media (max-width: 767px) { .steps { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); margin-top: var(--s-6); } }
+
+/* the quiver: the contact list beside the open contact sheet, shown whole (no fade, no loop) */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); overflow: hidden; }
+.app > .app__pane { min-width: 0; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel, .app > .app__pane > .ui { width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app .ui-doc { padding: 28px 32px; }
+.app .ui-win__body { min-height: 0; }
+/* a short screen (a laptop with the browser's bars): three contacts, so the view still fits one screen */
+@media (min-width: 1024px) and (max-height: 720px) {
+  .app .ui-win__row:nth-child(n+4), .app .ui-win__nav:nth-child(n+5) { display: none; }
+  .app.ui { margin-top: var(--s-5); }
+}
+@media (min-width: 1024px) and (max-height: 620px) {
+  #faretra .lede, .app .ui-doc__text:last-child { display: none; }
+}
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-left: 0; }
+  .app .ui-doc { padding: 22px; }
+}
+
+/* install: the words beside the terminal */
+.views > .view > .wrap.install { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-8); align-items: center; }
+.install-code { font: 400 14px/1.7 var(--font-mono); }
+.install-code .c { color: var(--u-muted); }
+/* every line whole: it wraps on a narrow screen instead of ending in an ellipsis */
+.install-code .ui-term__ln { height: auto; min-height: 20px; align-items: baseline; white-space: normal; }
+.install-code .ui-term__ln > * { flex: 1 1 auto; overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+.install-code .ui-term__ln > .ui-term__sig { flex: none; }
+@media (max-width: 1023px) { .views > .view > .wrap.install { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } }
+
+/* the foot: one line */
+.foot { border-top: 1px solid var(--line); padding: var(--s-5) 0; font-size: 14px; color: var(--muted); }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); align-items: center; justify-content: space-between; }
+
+/* the mark: a target with the arrow in its centre; the arrow lands once on load */
+.logo-mark { width: 26px; height: 26px; flex: none; color: var(--ink); overflow: visible; }
+.logo-mark__arrow { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .nav .logo-mark__arrow { animation: mark-land .7s cubic-bezier(.22,1,.36,1) .35s both; }
+  @keyframes mark-land { from { transform: translate(-9px, 9px); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+}
+.nav__bar { justify-content: space-between; }
+.nav .nav__actions { display: flex; }
+@media (max-width: 639px) { .nav .nav__actions .btn { height: 40px; padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<!-- type: software (a Claude Code skill). Minimal version asked by the client: four views, each at least
+     one screen tall with its content centred; the hero carries the 3D shot (assets/shot/shot3d.js,
+     three.js r187, source in src/) on its own stage, plays once, still under reduced motion.
+     No moving ground, no loops, so no pause buttons. -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Vai al contenuto</a>
+    <a class="nav__logo" href="#top"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="10.5" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="13.5" cy="10.5" r="4.3" fill="none" stroke="currentColor" stroke-width="1.8"/><g class="logo-mark__arrow"><circle cx="13.5" cy="10.5" r="1.5" fill="currentColor"/><path d="M13.5 10.5 3 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5.2 18.8H1.8M5.2 18.8v3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g></svg>Fletcher</a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#installa">Installa la skill</a>
+    </div>
+  </div>
+</header>
+
+<main id="top"><div class="views">
+
+  <section class="view hero hero-min" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <h1 id="hero-h">Skill per trovare lavoro su misura</h1>
+      <p class="hero__lead">Dal profilo vero di una persona a un PDF di contatti verificati e messaggi pronti, in Claude Code.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#installa">Installa la skill<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--secondary" href="#faretra">Guarda il PDF</a>
+      </div>
+      <div class="shot-stage" aria-hidden="true">
+        <div class="shot">
+          <svg class="shot__bow" viewBox="0 0 200 300"><path class="shot__string"/><path class="shot__limb"/><rect class="shot__grip" x="127" y="138" width="9" height="24" rx="3"/></svg>
+          <svg class="shot__target" viewBox="0 0 200 300">
+            <circle cx="100" cy="150" r="70" fill="#f6efdf"/>
+            <circle cx="100" cy="150" r="56" fill="#1b211f"/>
+            <circle cx="100" cy="150" r="42" fill="#52cfa3"/>
+            <circle cx="100" cy="150" r="28" fill="#e8452a"/>
+            <circle cx="100" cy="150" r="14" fill="#f7b52a"/>
+          </svg>
+          <svg class="shot__arrow" viewBox="0 0 120 24">
+            <path class="shot__feather shot__feather--a" d="M24 12 L8 3"/>
+            <path class="shot__feather shot__feather--b" d="M24 12 L8 21"/>
+            <path class="shot__feather shot__feather--a" d="M30 12 L14 3"/>
+            <path class="shot__feather shot__feather--b" d="M30 12 L14 21"/>
+            <path class="shot__shaft" d="M2 12 H106"/>
+            <path class="shot__head" d="M104 6 L120 12 L104 18 Z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="metodo" aria-labelledby="metodo-h">
+    <div class="wrap">
+      <h2 id="metodo-h">Tre passi, un PDF</h2>
+      <ol class="steps">
+        <li><img src="assets/icons/ui-user.svg" alt=""><h3>L'arco</h3><p>Il profilo vero: i lavori che la persona mostra, non quello che dichiara.</p></li>
+        <li><img src="assets/icons/ui-target.svg" alt=""><h3>Le frecce</h3><p>Chi assume adesso nella sua zona. Ogni contatto riaperto alla fonte.</p></li>
+        <li><img src="assets/icons/pdf2.svg" alt=""><h3>La faretra</h3><p>Un PDF con i contatti per fascia, la Top 5 e i messaggi pronti.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="view" id="faretra" aria-labelledby="faretra-h">
+    <div class="wrap">
+      <h2 id="faretra-h">La faretra</h2>
+      <p class="lede">Il PDF che il candidato tiene in mano: i contatti a sinistra, la scheda di ognuno a destra.</p>
+      <div class="ui app" role="img" aria-label="Il PDF dei contatti: l'elenco per fasce accanto alla scheda di una catena di caffetterie che apre il terzo locale in Bolognina">
+        <div class="app__pane app__pane--list" aria-hidden="true">
+          <div class="ui ui-panel ui-win">
+            <div class="ui-win__bar">
+              <span class="ui-dots"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Faretra <i>/</i> <b>Contatti</b></span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side">
+                <span class="ui-win__nav is-on">Tutti<em>128</em></span>
+                <span class="ui-win__nav">Fascia A</span>
+                <span class="ui-win__nav">Fascia B</span>
+                <span class="ui-win__nav">Fascia C</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Top 5</span>
+              </nav>
+              <div class="ui-win__main">
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1">CC</span><span class="ui-win__who">Catena di caffetterie</span><span class="ui-win__sub">Terzo locale, Bolognina</span><span class="ui-win__st">Fascia A</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="3">CS</span><span class="ui-win__who">Caffè specialty</span><span class="ui-win__sub">Annuncio, Santo Stefano</span><span class="ui-win__st">Fascia A</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="2">NA</span><span class="ui-win__who">Nuova apertura</span><span class="ui-win__sub">In allestimento, Navile</span><span class="ui-win__st is-you">Fascia B</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="5">CP</span><span class="ui-win__who">Cerca personale</span><span class="ui-win__sub">Gruppo di settore</span><span class="ui-win__st is-you">Fascia B</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1">TO</span><span class="ui-win__who">Torrefazione</span><span class="ui-win__sub">4,7 su Maps, Porto</span><span class="ui-win__st is-done">Fascia C</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="4">CB</span><span class="ui-win__who">Caffè bistrot</span><span class="ui-win__sub">4,5 su Maps, San Donato</span><span class="ui-win__st is-done">Fascia C</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" aria-hidden="true">
+          <div class="ui ui-doc">
+            <article class="ui-doc__page">
+              <div class="ui-doc__label">Scheda contatto · Fascia A</div>
+              <div class="ui-doc__title">Catena di caffetterie, terzo locale in Bolognina</div>
+              <div class="ui-doc__text">Cerca una barista per il banco: <mark class="ui-doc__mark is-on">annuncio del 1° dicembre</mark>, ancora aperto il giorno dopo.</div>
+              <div class="ui-doc__text">Perché fa per lei: espresso, latte art e colazioni, gli stessi lavori che mostra sul suo profilo.</div>
+              <div class="ui-doc__text">Prima mossa: candidatura dall'annuncio entro 48 ore, poi una visita con il CV in mano.</div>
+              <div class="ui-doc__text">Fonte: Indeed, verificato il 02/12.</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="installa" aria-labelledby="installa-h">
+    <div class="wrap install">
+      <div>
+        <h2 id="installa-h">Installa Fletcher</h2>
+        <p class="lede">Copia la cartella tra le tue skill, apri Claude Code e scrivi chi, che ruolo e dove. Costo: 0 $ con le fonti gratuite.</p>
+      </div>
+      <div class="ui ui-panel ui-term install-code" role="img" aria-label="I comandi per installare e lanciare Fletcher">
+        <div class="ui-term__head" aria-hidden="true"><span class="ui-dots"><i></i><i></i><i></i></span><span class="ui-term__title">terminale</span><span class="ui-spacer"></span></div>
+        <div class="ui-term__screen" aria-hidden="true"><div class="ui-term__track">
+          <div class="ui-term__ln"><span class="c"># 1. la skill tra le tue skill</span></div>
+          <div class="ui-term__ln ui-term__cmd"><span class="ui-term__sig">$</span><span class="ui-term__typed">cp -r fletcher ~/.claude/skills/</span></div>
+          <div class="ui-term__ln"><span class="c"># 2. Claude Code in una cartella di lavoro</span></div>
+          <div class="ui-term__ln ui-term__cmd"><span class="ui-term__sig">$</span><span class="ui-term__typed">mkdir cerca-lavoro &amp;&amp; cd cerca-lavoro &amp;&amp; claude</span></div>
+          <div class="ui-term__ln"><span class="c"># 3. il primo caso</span></div>
+          <div class="ui-term__ln ui-term__cmd"><span class="ui-term__sig">&gt;</span><span class="ui-term__typed">/fletcher Giulia, barista, Bologna</span></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+</div></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Fletcher · licenza MIT</span>
+    <span>I nomi dei prodotti sono marchi dei rispettivi proprietari</span>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/shot/shot3d.js"></script>
+</body>
+</html>
