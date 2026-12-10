@@ -1,0 +1,108 @@
+{
+  "persona": "Giulia",
+  "ruolo": "barista",
+  "citta": "Bologna",
+  "data_ricerca": "2026-12-02",
+  "profilo": {
+    "cerca": "Barista di banco, full-time o part-time da almeno 30 ore, a Bologna entro mezz'ora in bici o in autobus. Disponibile da gennaio.",
+    "competenze": [
+      ["Espresso e latte art", "dai video che pubblica sul suo profilo: cuori, tulipani e rosette su cappuccini da banco"],
+      ["Banco veloce e colazioni", "tre anni in un bar di quartiere con pasticceria, turno della mattina"],
+      ["Cassa e chiusura", "apertura e chiusura del locale da sola nell'ultimo anno"],
+      ["Attestato HACCP", "aggiornato, da verificare la data di scadenza"]
+    ],
+    "parole_chiave": "barista, banco, caffetteria, colazioni, latte art, specialty coffee, nuova apertura"
+  },
+  "fasce": [
+    {
+      "lettera": "A", "titolo": "Annunci attivi", "colore": "#3C6E47",
+      "spiega": "Cercano una barista adesso. Candidati per prima qui.",
+      "voci": [
+        {"id": "catena", "nome": "Catena di caffetterie, terzo locale", "zona": "Bolognina",
+         "cosa": "Cerca una barista per il banco del terzo locale, che apre a gennaio. Full-time, turni a rotazione.",
+         "perche": "Espresso, latte art e colazioni: gli stessi lavori che mostri sul tuo profilo. E chi entra all'apertura di un locale nuovo può crescere in fretta.",
+         "come": "Candidatura dall'annuncio, poi una visita in uno dei due locali già aperti", "paga": "CCNL pubblici esercizi, 5° livello (indicata nell'annuncio)",
+         "fonte": "Indeed", "data": "2026-12-01", "verifica": "2 dicembre 2026, annuncio aperto"},
+        {"id": "specialty", "nome": "Caffè specialty", "zona": "Santo Stefano",
+         "cosa": "Cerca una barista con esperienza di latte art, part-time da 30 ore, anche il sabato.",
+         "perche": "Chiedono proprio la latte art, il tuo punto forte. Un locale specialty ti fa crescere sul caffè.",
+         "come": "Candidatura dall'annuncio con il curriculum e due foto dei tuoi cappuccini", "paga": "non indicata",
+         "fonte": "Indeed", "data": "2026-11-28", "verifica": "2 dicembre 2026, annuncio aperto"},
+        {"id": "pasticceria", "nome": "Bar pasticceria", "zona": "Saragozza",
+         "cosa": "Cerca una barista per il turno della mattina, dalle 6 alle 13, dal martedì alla domenica.",
+         "perche": "Colazioni e banco con pasticceria: è il lavoro che fai da tre anni.",
+         "come": "Messaggio dall'annuncio; chiedono di passare con il curriculum", "paga": "non indicata",
+         "fonte": "Subito", "data": "2026-11-26", "verifica": "2 dicembre 2026, annuncio aperto"},
+        {"id": "museo", "nome": "Caffetteria di un museo", "zona": "Centro storico",
+         "cosa": "Cerca una barista per il fine settimana, sabato e domenica dalle 9 alle 18.",
+         "perche": "Un lavoro da affiancare a un part-time: il fine settimana di solito resta libero.",
+         "come": "Email all'indirizzo indicato nell'annuncio", "paga": "non indicata",
+         "fonte": "Indeed", "data": "2026-11-25", "verifica": "2 dicembre 2026, annuncio aperto"}
+      ]
+    },
+    {
+      "lettera": "B", "titolo": "Segnali di assunzione", "colore": "#B8860B",
+      "spiega": "Non è un annuncio classico, ma c'è un bisogno: nuove aperture, sostituzioni, espansioni.",
+      "voci": [
+        {"id": "apertura", "nome": "Nuova apertura, caffetteria in allestimento", "zona": "Navile",
+         "cosa": "Il cartello in vetrina dice «presto aperti»; il loro profilo social ha scritto il 27 novembre «stiamo cercando il nostro team».",
+         "perche": "Chi si presenta prima dell'apertura viene ricordato. Il team non è ancora fatto.",
+         "come": "Messaggio diretto al profilo social, poi una visita con il curriculum", "fonte": "profilo social del locale",
+         "data": "2026-11-27", "verifica": "2 dicembre 2026, post visibile"},
+        {"id": "gruppo", "nome": "Cerca personale per una sostituzione", "zona": "Murri",
+         "cosa": "Post in un gruppo di lavoro della ristorazione bolognese: un bar cerca una barista per una sostituzione di maternità, da gennaio a settembre.",
+         "perche": "Nove mesi da gennaio: combacia con la tua disponibilità, e una sostituzione apre spesso a un posto fisso.",
+         "come": "Messaggio privato all'autore del post", "fonte": "gruppo Facebook di settore",
+         "data": "2026-11-30", "verifica": "2 dicembre 2026, post visibile"},
+        {"id": "hotel", "nome": "Hotel con colazione aperta al pubblico", "zona": "Fiera",
+         "cosa": "La pagina «lavora con noi» è stata aggiornata a fine novembre: la sala colazioni ora è aperta anche a chi non dorme in hotel.",
+         "perche": "Una colazione aperta al pubblico vuol dire più banco e più caffè: serve chi li sa fare in fretta.",
+         "come": "Modulo della pagina «lavora con noi»", "fonte": "sito dell'hotel",
+         "data": "2026-11-29", "verifica": "2 dicembre 2026, pagina aggiornata"},
+        {"id": "mercato", "nome": "Mercato coperto, nuovo banco caffè", "zona": "Bolognina",
+         "cosa": "Un articolo locale annuncia tre banchi nuovi a gennaio, fra cui un banco caffè e colazioni.",
+         "perche": "Un banco piccolo in un posto molto frequentato: ti fa lavorare tanto sul banco veloce.",
+         "come": "Chiedere alla direzione del mercato chi gestirà il banco", "fonte": "notizia di un giornale locale",
+         "data": "2026-11-24", "verifica": "2 dicembre 2026, articolo online"}
+      ]
+    },
+    {
+      "lettera": "C", "titolo": "Candidature spontanee", "colore": "#1F3347",
+      "spiega": "Caffetterie con buone recensioni nella tua zona: proponiti anche senza annuncio.",
+      "voci": [
+        {"id": "torrefazione", "nome": "Torrefazione con caffetteria", "zona": "Porto",
+         "cosa": "Tostano il loro caffè e hanno un piccolo banco di degustazione. 4,7 su Google Maps.",
+         "perche": "Imparare la tostatura ti distingue da chi sa fare solo il banco.",
+         "come": "Visita a metà mattina, con il curriculum stampato", "fonte": "Google Maps", "verifica": "2 dicembre 2026, scheda aperta"},
+        {"id": "bistrot", "nome": "Caffè bistrot", "zona": "San Donato",
+         "cosa": "Colazioni, pranzi veloci e aperitivo. 4,5 su Google Maps, molte recensioni citano i cappuccini.",
+         "perche": "Le recensioni lodano proprio i cappuccini: la tua latte art si nota subito.",
+         "come": "Visita a metà pomeriggio", "fonte": "Google Maps", "verifica": "2 dicembre 2026, scheda aperta"},
+        {"id": "quartiere", "nome": "Bar di quartiere con pasticceria", "zona": "Mazzini",
+         "cosa": "Aperto dalle 6, pasticceria fatta in casa. 4,6 su Google Maps.",
+         "perche": "Lo stesso tipo di locale dove lavori ora: sai già cosa serve dal primo giorno.",
+         "come": "Telefonata dal numero della scheda, poi visita", "fonte": "Google Maps", "verifica": "2 dicembre 2026, scheda aperta"},
+        {"id": "universita", "nome": "Caffetteria in zona universitaria", "zona": "Zona universitaria",
+         "cosa": "Molto frequentata da studenti, aperta fino a sera. 4,4 su Google Maps.",
+         "perche": "Ritmi alti e tanti caffè da banco: allenamento sulla velocità.",
+         "come": "Visita con il curriculum, fuori dall'ora di punta", "fonte": "Google Maps", "verifica": "2 dicembre 2026, scheda aperta"}
+      ]
+    }
+  ],
+  "top": {
+    "criteri": "Scelti fra tutti i contatti per: aderenza al tuo lavoro (banco, colazioni, latte art), freschezza dell'annuncio, canale diretto, possibilità di crescere.",
+    "voci": [
+      {"id": "catena", "perche": "Annuncio di ieri e un locale che apre a gennaio: chi entra adesso può diventare la persona di riferimento del banco.",
+       "mossa": "Oggi: candidatura dall'annuncio. Domani: un caffè in uno dei due locali aperti, presentandoti al banco con il curriculum."},
+      {"id": "specialty", "perche": "È l'unico annuncio che chiede la latte art: lì il tuo profilo vale più dell'esperienza degli altri.",
+       "mossa": "Entro due giorni: candidatura con il curriculum e due foto dei tuoi cappuccini."},
+      {"id": "apertura", "perche": "Stanno formando il team adesso, prima dell'apertura. Nessun annuncio vuol dire pochi concorrenti.",
+       "mossa": "Messaggio diretto al loro profilo, poi una visita quando il locale è aperto per l'allestimento."},
+      {"id": "pasticceria", "perche": "È il tuo lavoro di oggi, in un'altra zona. Il turno della mattina è quello che preferisci.",
+       "mossa": "Passare con il curriculum fra le 10 e le 11, dopo il picco delle colazioni."},
+      {"id": "gruppo", "perche": "Una sostituzione da gennaio combacia con la tua disponibilità e apre spesso a un posto fisso.",
+       "mossa": "Messaggio privato all'autore del post, oggi: i post nei gruppi si riempiono di risposte in pochi giorni."}
+    ],
+    "riserve": "In un caso vero qui si scrivono i dubbi: un annuncio senza paga, un posto lontano, un turno che non torna."
+  }
+}

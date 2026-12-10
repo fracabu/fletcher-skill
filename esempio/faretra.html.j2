@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Esempio di faretra: contatti di lavoro per {{ persona }}, {{ ruolo }} a {{ citta }}</title>
+<style>
+  {% for peso in [400, 500, 600, 700] %}@font-face { font-family: "Host Grotesk"; font-weight: {{ peso }}; src: url("{{ font_dir }}/HostGrotesk-{{ peso }}.ttf") format("truetype"); }
+  {% endfor %}
+  @page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Host Grotesk", Arial, sans-serif; font-size: 9.6pt; line-height: 1.45; color: #1d2321; margin: 0; }
+  h1, h2, h3 { margin: 0; color: #161c1a; letter-spacing: -0.01em; }
+  .da-completare { background: #fff1a6; padding: 0 1mm; border-radius: 0.6mm; }
+  .esempio { display: inline-block; font-size: 8pt; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+             color: #7a4b00; background: #fff1a6; padding: 0.8mm 2.4mm; border-radius: 0.8mm; }
+
+  .copertina { min-height: 262mm; display: flex; flex-direction: column; break-after: page; }
+  .copertina h1 { font-size: 30pt; line-height: 1.05; margin-top: 10mm; max-width: 150mm; }
+  .copertina .sotto { font-size: 12pt; color: #4b5450; margin-top: 3mm; }
+  .copertina .intro { margin-top: 8mm; font-size: 10.4pt; max-width: 160mm; }
+  .copertina .intro p { margin: 0 0 3mm; }
+  .numeri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 7mm; }
+  .numeri div { border-top: 1.2mm solid var(--c); padding-top: 2mm; }
+  .numeri b { font-size: 24pt; display: block; line-height: 1; color: #161c1a; }
+  .numeri span { font-size: 8.8pt; color: #4b5450; }
+  .profilo { margin-top: 9mm; border: 0.3mm solid #d9ddd9; border-radius: 1.5mm; padding: 5mm 6mm; }
+  .profilo h2 { font-size: 14pt; margin-bottom: 2mm; }
+  .profilo .cerca { margin: 0 0 3mm; }
+  .profilo dl { display: grid; grid-template-columns: 46mm 1fr; gap: 1.6mm 4mm; margin: 0; }
+  .profilo dt { font-weight: 600; }
+  .profilo dd { margin: 0; color: #3b4440; }
+  .profilo .chiavi { margin: 3mm 0 0; font-size: 8.8pt; color: #4b5450; }
+  .copertina .piede { margin-top: auto; font-size: 8.2pt; color: #6b7470; }
+
+  .top5 { break-after: page; }
+  .testa { border-bottom: 0.5mm solid #9fc7b8; padding-bottom: 2mm; margin-bottom: 4mm; }
+  .testa h2 { font-size: 21pt; }
+  .testa p { margin: 1mm 0 0; color: #4b5450; font-size: 8.8pt; }
+  .t5 { display: grid; grid-template-columns: 12mm 1fr 50mm; gap: 4mm; padding: 3.5mm 0; border-bottom: 0.25mm solid #e3e7e4; break-inside: avoid; }
+  .t5 .pos { font-weight: 700; font-size: 28pt; line-height: 0.9; color: #3f7a66; }
+  .t5 h3 { font-size: 13pt; }
+  .t5 .zona { color: #4b5450; font-size: 8.8pt; margin-bottom: 1mm; }
+  .t5 p { margin: 0 0 1.2mm; }
+  .t5 .mossa { background: #eef5f2; padding: 1.5mm 2.5mm; border-radius: 0.8mm; }
+  .lato { font-size: 8.8pt; border-left: 0.6mm solid var(--c, #3f7a66); padding-left: 2.6mm; }
+  .lato div { margin-bottom: 0.8mm; }
+  .lato .et { color: #6b7470; }
+  .riserve { margin-top: 4mm; font-size: 9pt; color: #3b4440; }
+
+  .fascia { break-before: page; }
+  .fascia > header { display: flex; align-items: baseline; gap: 4mm; border-bottom: 0.5mm solid #9fc7b8; padding-bottom: 2mm; margin-bottom: 4mm; }
+  .fascia > header .lettera { font-weight: 700; font-size: 12pt; color: #fff; background: var(--c); border-radius: 1mm; padding: 0.4mm 2.6mm; }
+  .fascia > header h2 { font-size: 18pt; }
+  .fascia > header p { margin: 0 0 0 auto; color: #4b5450; font-size: 8.8pt; max-width: 88mm; text-align: right; }
+  .voce { display: grid; grid-template-columns: 7mm 1fr 52mm; gap: 3mm; padding: 2.8mm 0; border-bottom: 0.25mm solid #e3e7e4; break-inside: avoid; }
+  .voce .n { font-weight: 600; color: #8a938f; font-size: 11pt; }
+  .voce h3 { font-size: 11.5pt; font-weight: 600; line-height: 1.2; }
+  .voce .zona { color: #4b5450; font-size: 8.8pt; }
+  .voce .cosa { margin: 1mm 0 0; }
+  .voce .perche { margin: 0.8mm 0 0; color: #2f6b55; font-weight: 500; }
+  .voce .perche::before { content: "Perché fa per te: "; color: #1d2321; font-weight: 600; }
+  .voce .verifica { color: #6b7470; font-size: 7.8pt; margin-top: 1mm; }
+
+  .modelli { break-before: page; }
+  .modelli h2 { font-size: 18pt; border-bottom: 0.5mm solid #9fc7b8; padding-bottom: 2mm; margin-bottom: 4mm; }
+  .modello { background: #f4f6f5; border-left: 1.2mm solid #3f7a66; padding: 3.5mm 4.5mm; margin-bottom: 4.5mm; break-inside: avoid; }
+  .modello h3 { font-size: 12pt; margin-bottom: 1.5mm; }
+  .modello p { margin: 0 0 2mm; }
+  .modello .nota { color: #4b5450; font-size: 8.6pt; }
+  .consigli { columns: 2; column-gap: 8mm; padding-left: 4mm; margin: 0; }
+  .consigli li { margin-bottom: 2mm; break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<section class="copertina">
+  <div><span class="esempio">Esempio · persona, locali e annunci inventati</span></div>
+  <h1>Dove candidarti a {{ citta }}</h1>
+  <div class="sotto">Contatti di lavoro per {{ persona }}, {{ ruolo }} · ricerca del {{ data_lunga }}</div>
+  <div class="intro">
+    <p>Qui trovi {{ totale }} posti scelti in base al tuo lavoro: banco, colazioni e latte art.
+    Ogni contatto ha la fonte, il modo per candidarti, la data in cui è stato controllato e una riga sul perché fa per te.</p>
+    <p>Comincia dai cinque della pagina dopo, poi dalla fascia A: sono annunci aperti adesso.</p>
+  </div>
+  <div class="numeri">
+    {% for f in fasce %}<div style="--c: {{ f.colore }}"><b>{{ f.voci|length }}</b><span>{{ f.lettera }} · {{ f.titolo }}</span></div>{% endfor %}
+  </div>
+  <div class="profilo">
+    <h2>Il tuo profilo, in breve</h2>
+    <p class="cerca"><b>Cerchi:</b> {{ profilo.cerca }}</p>
+    <dl>
+      {% for c in profilo.competenze %}<dt>{{ c[0] }}</dt><dd>{{ c[1] }}</dd>{% endfor %}
+    </dl>
+    <p class="chiavi">Parole usate nelle ricerche: {{ profilo.parole_chiave }}.</p>
+  </div>
+  <div class="piede">Fonti: Indeed, Subito, gruppi e profili social, Google Maps, siti dei locali e giornali locali.
+  Gli annunci possono chiudersi in qualsiasi momento: la riga «Controllato» dice quando è stato verificato ogni contatto.
+  In questo esempio i contatti non hanno link né recapiti, perché sono inventati: in un caso vero ognuno ha il suo.</div>
+</section>
+
+<section class="top5">
+  <header class="testa"><h2>I 5 da contattare subito</h2><p>{{ top.criteri }}</p></header>
+  {% for t in top.voci %}
+  <article class="t5">
+    <div class="pos">{{ loop.index }}</div>
+    <div>
+      <h3>{{ t.d.nome }}</h3>
+      <div class="zona">{{ t.d.zona }} · fascia {{ t.d.fascia }}{% if t.d.data_it %} · {{ t.d.data_it }}{% endif %}</div>
+      <p>{{ t.perche }}</p>
+      <p class="mossa"><b>Prima mossa:</b> {{ t.mossa }}</p>
+    </div>
+    <div class="lato" style="--c: {{ t.d.colore }}">
+      <div><span class="et">Come:</span> {{ t.d.come }}</div>
+      <div><span class="et">Fonte:</span> {{ t.d.fonte }}</div>
+    </div>
+  </article>
+  {% endfor %}
+  <p class="riserve"><b>Riserve.</b> {{ top.riserve }}</p>
+</section>
+
+{% for f in fasce %}
+<section class="fascia" style="--c: {{ f.colore }}">
+  <header><span class="lettera">{{ f.lettera }}</span><h2>{{ f.titolo }}</h2><p>{{ f.spiega }}</p></header>
+  {% for v in f.voci %}
+  <article class="voce">
+    <div class="n">{{ v.n }}</div>
+    <div>
+      <h3>{{ v.nome }}</h3>
+      <div class="zona">{{ v.zona }}</div>
+      <p class="cosa">{{ v.cosa }}</p>
+      <p class="perche">{{ v.perche }}</p>
+    </div>
+    <div class="lato">
+      <div><span class="et">Come:</span> {{ v.come }}</div>
+      {% if v.paga %}<div><span class="et">Paga:</span> {{ v.paga }}</div>{% endif %}
+      {% if v.data_it %}<div><span class="et">Pubblicato il</span> {{ v.data_it }}</div>{% endif %}
+      <div><span class="et">Fonte:</span> {{ v.fonte }}</div>
+      <div class="verifica">Controllato: {{ v.verifica }}</div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}
+
+<section class="modelli">
+  <h2>Come candidarti</h2>
+  <div class="modello">
+    <h3>Messaggio breve (dall'annuncio, WhatsApp o messaggio privato)</h3>
+    <p>Buongiorno, sono {{ persona }}, barista. Ho visto che cercate una barista <span class="da-completare">[per il banco / per il turno della mattina]</span>.
+    Da tre anni lavoro al banco di un bar con pasticceria: colazioni, espresso e latte art, e nell'ultimo anno ho aperto e chiuso il locale da sola.
+    Vi mando il curriculum con qualche foto dei miei cappuccini. Posso passare per una prova quando volete.
+    Grazie, {{ persona }} · <span class="da-completare">[telefono]</span></p>
+    <p class="nota">Allega il curriculum. Cambia la parte fra parentesi quadre in base all'annuncio. Le parti in giallo le completi tu.</p>
+  </div>
+  <div class="modello">
+    <h3>Email</h3>
+    <p><b>Oggetto:</b> Candidatura barista, banco e latte art · {{ persona }} <span class="da-completare">[cognome]</span></p>
+    <p>Buongiorno,<br>vi scrivo per l'annuncio di barista <span class="da-completare">[titolo o dove l'avete pubblicato]</span>.
+    Lavoro da tre anni al banco di un bar con pasticceria, sul turno della mattina: colazioni, espresso e latte art.
+    In allegato trovate il curriculum con alcune foto del mio lavoro. Posso venire per un colloquio e una prova nei giorni che preferite.<br>
+    Cordiali saluti,<br>{{ persona }} <span class="da-completare">[cognome] · [telefono] · [email]</span></p>
+  </div>
+  <div class="modello">
+    <h3>Candidatura spontanea (fascia C): visita o telefonata</h3>
+    <p>«Buongiorno, sono {{ persona }}, barista. Vorrei lasciarvi il mio curriculum: state cercando qualcuno, o vi servirà a breve?
+    Faccio banco, colazioni e latte art.»</p>
+    <p class="nota">Passa a metà mattina o a metà pomeriggio, lontano dalle ore di punta. Porta il curriculum stampato.</p>
+  </div>
+
+  <h2 style="margin-top:6mm">Consigli</h2>
+  <ul class="consigli">
+    <li><b>Comincia dalla Top 5</b> e candidati entro due o tre giorni: gli annunci buoni si chiudono in fretta.</li>
+    <li><b>Le nuove aperture contano</b> quanto gli annunci: chi entra prima dell'apertura può crescere in fretta.</li>
+    <li><b>Manda le foto.</b> Due foto dei tuoi cappuccini valgono più di una riga sul curriculum.</li>
+    <li><b>La prova al banco è normale.</b> Chiedi che caffè e che macchina usano.</li>
+    <li><b>Paga e contratto:</b> chiedi sempre il livello del contratto e se la cifra è netta o lorda.</li>
+    <li><b>Richiama dopo tre o quattro giorni</b> se non ti rispondono: mostra interesse.</li>
+    <li><b>Segna tutto</b>: chi hai contattato, quando e com'è andata.</li>
+    <li><b>Il profilo è il tuo portfolio:</b> prima di candidarti pubblica due o tre foto recenti.</li>
+  </ul>
+</section>
+
+</body>
+</html>

@@ -10,17 +10,20 @@ docenze, incarichi.
 
 Fletcher non contatta nessuno: prepara il materiale, e a scrivere è il candidato.
 
+Sviluppata da [codecraft](https://www.codecraft.it/).
+
 ## Cosa c'è qui
 
 ```
 fletcher/SKILL.md   la skill
+esempio/            il generatore del PDF di esempio (dati inventati)
 landing/            la pagina di presentazione (HTML statico)
 ```
 
 ## Installa
 
 ```bash
-git clone <url-del-repository> fletcher-skill
+git clone https://github.com/fracabu/fletcher-skill
 cp -r fletcher-skill/fletcher ~/.claude/skills/
 mkdir cerca-lavoro && cd cerca-lavoro && claude
 ```
@@ -36,6 +39,23 @@ e il tetto di spesa (propone 0 $: solo fonti gratuite).
 
 Ogni caso vive in `casi/<aaaa-mm>-<chi>/`. I dati personali stanno solo in `dati/` e `output/` del caso,
 sul tuo PC: se metti `cerca-lavoro` sotto git, escludi quelle cartelle.
+
+## Un esempio di faretra
+
+[`landing/esempio/faretra-esempio-barista-bologna.pdf`](https://fracabu.github.io/fletcher-skill/esempio/faretra-esempio-barista-bologna.pdf):
+il PDF che Fletcher consegna, per un caso **inventato** (Giulia, barista, Bologna). Persona, locali, annunci e date
+non esistono; per questo i contatti non hanno link né recapiti.
+
+Si rigenera da `esempio/` (dati in `dati.json`, impaginazione in `faretra.html.j2`), ed è anche un punto di partenza
+per il PDF dei tuoi casi:
+
+```bash
+pip install jinja2 playwright && playwright install chromium
+python esempio/crea_pdf.py
+```
+
+`esempio/fonts/` contiene Host Grotesk in pesi fissi (SIL OFL 1.1, `OFL.txt`): con il font variabile Chromium
+incorporerebbe nel PDF un font Type 3, che si copia e si cerca male.
 
 ## La landing
 
@@ -60,15 +80,21 @@ sh build-shot.sh
 ## Licenza
 
 La skill e il codice scritto per questo progetto sono sotto licenza MIT (vedi `LICENSE`).
+Il nome e il logo di codecraft (`landing/assets/codecraft-logo.svg`) restano di codecraft: la licenza MIT
+non li copre, e chi riusa il progetto non li usa per il proprio. Il logo si rigenera con `landing/src/logo_codecraft.py`
+(scritte in Archivo e Geist Mono, SIL OFL 1.1).
 
 Contenuti di terzi, con le loro condizioni:
 
 - `landing/assets/shot/shot3d.js` include three.js (MIT, `landing/assets/shot/THREE-LICENSE.txt`);
   `landing/src/RoomEnvironment.js` viene dagli esempi di three.js (MIT).
-- `landing/assets/system.*`, `landing/assets/motion/` e `landing/assets/ui/` vengono da
+- `landing/assets/system.*`, `landing/assets/motion/`, `landing/assets/ui/`, `landing/assets/diagrams/` e
+  `landing/assets/moments/` vengono da
   [taste-skill](https://github.com/Leonxlnx/taste-skill) di Leonxlnx (MIT, `landing/assets/TASTE-SKILL-LICENSE.txt`).
-- Icone in `landing/assets/icons/`: `ui-user.svg` e `ui-target.svg` da [Lucide](https://github.com/lucide-icons/lucide)
-  (ISC, `LICENSE-lucide.txt`); `pdf2.svg` da [vscode-icons](https://github.com/vscode-icons/vscode-icons)
-  (MIT, `LICENSE-vscode-icons.txt`). Il simbolo PDF resta un marchio del suo proprietario.
+- Icone in `landing/assets/icons/`: `ui-target.svg` da [Lucide](https://github.com/lucide-icons/lucide)
+  (ISC, `LICENSE-lucide.txt`). I loghi delle fonti (Apify, Facebook, Google Maps, Instagram, LinkedIn)
+  vengono da [gilbarbara/logos](https://github.com/gilbarbara/logos), Indeed e PubMed da
+  [Simple Icons](https://github.com/simple-icons/simple-icons): disegni CC0. I loghi restano marchi dei
+  rispettivi proprietari e indicano solo le fonti che la skill consulta.
 - Font in `landing/assets/fonts/`: Host Grotesk e JetBrains Mono, SIL Open Font License 1.1 (file `OFL-*.txt`).
   Sono serviti dalla pagina stessa: nessuna richiesta a Google Fonts.

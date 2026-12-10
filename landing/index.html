@@ -42,6 +42,12 @@
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
 <link rel="stylesheet" href="assets/ui/doc/fragment.css">
 <link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <style>
 /* views: every screen at least the viewport tall, its content centred in what the fixed bar leaves;
@@ -57,11 +63,9 @@
 .hero-min .wrap { display: grid; justify-items: center; text-align: center; }
 .hero-min h1 { margin: 0; max-width: 16ch; font-size: clamp(40px, 6.2vw, 84px); line-height: 1.02; }
 .hero-min .hero__lead { margin: var(--s-5) 0 0; max-width: 44ch; font-size: var(--t-lead); line-height: 1.5; color: color-mix(in oklab, var(--ink) 82%, var(--bg)); }
-.hero-min .btn-row { margin-top: var(--s-6); justify-content: center; }
 .shot-stage { position: relative; width: 100%; margin-top: var(--s-6);
   height: clamp(180px, calc(100svh - 500px), 440px); }
 @media (max-width: 639px) {
-  .hero-min .btn-row { width: 100%; }
   .shot-stage { height: clamp(170px, calc(100svh - 560px), 300px); margin-top: var(--s-5); }
 }
 /* from 900px the stage is the whole hero: the bow in the left margin, the target in the right one, the
@@ -95,18 +99,45 @@
   }
 }
 
-/* the three steps */
-.steps { list-style: none; margin: var(--s-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
-.steps li { display: grid; gap: var(--s-3); align-content: start; padding-top: var(--s-5); border-top: 1px solid var(--line); }
-.steps img { width: 40px; height: 40px; }
-.steps img[src*="ui-"] { filter: invert(1) sepia(.15) brightness(.92); }
-.steps h3 { margin: var(--s-3) 0 0; font-size: 24px; }
-.steps p { margin: 0; color: color-mix(in oklab, var(--ink) 80%, var(--bg)); max-width: 32ch; }
-@media (max-width: 767px) { .steps { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); margin-top: var(--s-6); } }
+/* pinned chapters (#metodo): the four steps held while the page scrolls, each step's panel on the lit ground */
+/* the four panels are one size: the same width, and the height of the lit ground less the same edge all
+   round, so each sits centred with an even margin of ground (the content starts at the panel's top) */
+#metodo .mo-pc__visual--lit > .ui { width: min(100%, 440px); height: 100%; }
+.top5 { padding: 16px 18px; }
+.top5 h5 { margin: 0 0 10px; font: 500 13px/1.3 var(--font-text); color: var(--u-muted); }
+.top5 ol { margin: 0; padding: 0; list-style: none; display: grid; }
+.top5 li { display: grid; grid-template-columns: 22px 1fr; gap: 2px 10px; padding: 9px 0; border-top: 1px solid var(--u-line); font-size: 13px; }
+.top5 li:first-child { border-top: 0; }
+.top5 li > i { grid-row: 1 / span 2; font-style: normal; font-weight: 500; color: var(--u-muted); }
+.top5 li b { font-weight: 500; color: var(--u-ink); }
+.top5 li span { color: var(--u-text-2); }
+.top5 li.is-on b { color: var(--u-accent); }
+/* a narrow desktop (1024 to 1279px): the 4:3 ground is too low for the panels, a square one holds them whole */
+@media (min-width: 1024px) and (max-width: 1279px) { #metodo.is-live .mo-pc__visuals { aspect-ratio: 1 / 1; } }
+/* the lit ground fills the pinned frame (the kit keeps it 4:3, which left it short in a square frame) */
+#metodo.is-live .mo-pc__visual--lit { aspect-ratio: auto; }
+/* every panel stays inside its lit ground, with the ground showing around it */
+#metodo .mo-pc__visual--lit > .ui { max-height: 100%; overflow: hidden; }
+/* a short window (a laptop browser with its bars): a thinner ground edge and tighter Top 5 rows, so the
+   five rows fit whole */
+@media (max-height: 820px) {
+  #metodo .mo-pc__visual--lit { padding: 24px; }
+  .top5 { padding: 12px 16px; }
+  .top5 h5 { margin-bottom: 6px; }
+  .top5 li { padding: 6px 0; gap: 0 10px; line-height: 1.3; }
+}
+@media (max-height: 520px) {
+  #metodo .mo-pc__visual--lit { padding: 16px; }
+  .top5 { padding: 10px 14px; }
+  .top5 li { padding: 4px 0; }
+}
+@media (max-width: 639px) {
+  #metodo .mo-pc__visual--lit { aspect-ratio: 16 / 10; padding: 12px; overflow: hidden; align-items: flex-start; }
+}
 
 /* the quiver: the contact list beside the open contact sheet, shown whole (no fade, no loop) */
 .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); overflow: hidden; }
-.app > .app__pane { min-width: 0; }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
 .app > .app__pane > .ui-panel, .app > .app__pane > .ui { width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
 .app .ui-doc { padding: 28px 32px; }
@@ -126,9 +157,20 @@
   .app .ui-doc { padding: 22px; }
 }
 
+/* sources: the words beside the hub of the sources, each with its mark (assets/diagrams, drawn on load) */
+.views > .view > .wrap.fonti { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-8); align-items: center; }
+.fonti .rows { margin-top: var(--s-6); }
+#fonti .frame--split { --ratio: 80%; }
+#fonti .dg { --frag: #f3eee4; --ink: #2a2622; --muted: #5a534a; }
+@media (max-width: 1023px) { .views > .view > .wrap.fonti { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } }
+
+/* the quiver: the link to the example PDF under the words */
+.faretra-cta { margin-top: var(--s-5); align-items: center; gap: var(--s-4); }
+.faretra-nota { font-size: 14px; color: var(--muted); }
+
 /* install: the words beside the terminal */
 .views > .view > .wrap.install { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-8); align-items: center; }
-.install-code { font: 400 14px/1.7 var(--font-mono); }
+.install-code { font: 400 14px/1.7 var(--font-mono); width: 100%; }  /* the whole column, so the clone URL stays on one line */
 .install-code .c { color: var(--u-muted); }
 /* every line whole: it wraps on a narrow screen instead of ending in an ellipsis */
 .install-code .ui-term__ln { height: auto; min-height: 20px; align-items: baseline; white-space: normal; }
@@ -137,6 +179,11 @@
 @media (max-width: 1023px) { .views > .view > .wrap.install { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } }
 
 /* the foot: one line */
+/* the maker's mark (codecraft): its own logo, outlines in line so it takes the text colour */
+.foot__by { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; }
+.foot__cc { display: inline-flex; color: var(--ink); }
+.foot__cc .cc-logo { height: 20px; width: auto; }
+.foot__cc:hover { opacity: .8; }
 .foot { border-top: 1px solid var(--line); padding: var(--s-5) 0; font-size: 14px; color: var(--muted); }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); align-items: center; justify-content: space-between; }
 
@@ -148,21 +195,26 @@
   @keyframes mark-land { from { transform: translate(-9px, 9px); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
 }
 .nav__bar { justify-content: space-between; }
-.nav .nav__actions { display: flex; }
-@media (max-width: 639px) { .nav .nav__actions .btn { height: 40px; padding-inline: 16px; } }
+.nav .nav__actions { display: flex; align-items: center; gap: var(--s-5); }
+/* the header's one action: the GitHub mark, a 44px target (mark: Simple Icons, CC0) */
+.nav__repo { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; color: var(--ink); border-radius: 50%; transition: color 160ms ease, background-color 160ms ease; }
+.nav__repo:hover { background: color-mix(in oklab, var(--ink) 10%, transparent); }
+.nav__repo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav__repo .gh-mark { width: 24px; height: 24px; }
 </style>
 </head>
 <body>
-<!-- type: software (a Claude Code skill). Minimal version asked by the client: four views, each at least
-     one screen tall with its content centred; the hero carries the 3D shot (assets/shot/shot3d.js,
-     three.js r187, source in src/) on its own stage, plays once, still under reduced motion.
-     No moving ground, no loops, so no pause buttons. -->
+<!-- type: software (a Claude Code skill). Minimal in words, not in motion (the client found the still
+     version too bare): the hero carries the 3D shot (assets/shot/shot3d.js, three.js r187, source in src/),
+     plays once, still under reduced motion. On scroll: pinned-chapters (#metodo), the sources hub drawn on
+     arrival (#fonti, assets/diagrams), the contact sheet's marks in a loop (#faretra, ui.js doc, with its
+     pause button) and word-highlight (#caso). The other views are at least one screen tall, content centred. -->
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Vai al contenuto</a>
     <a class="nav__logo" href="#top"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="10.5" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="13.5" cy="10.5" r="4.3" fill="none" stroke="currentColor" stroke-width="1.8"/><g class="logo-mark__arrow"><circle cx="13.5" cy="10.5" r="1.5" fill="currentColor"/><path d="M13.5 10.5 3 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5.2 18.8H1.8M5.2 18.8v3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g></svg>Fletcher</a>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="#installa">Installa la skill</a>
+      <a class="nav__repo" href="https://github.com/fracabu/fletcher-skill" aria-label="Fletcher su GitHub" title="Fletcher su GitHub"><svg class="gh-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
     </div>
   </div>
 </header>
@@ -173,10 +225,6 @@
     <div class="wrap">
       <h1 id="hero-h">Skill per trovare lavoro su misura</h1>
       <p class="hero__lead">Dal profilo vero di una persona a un PDF di contatti verificati e messaggi pronti, in Claude Code.</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="#installa">Installa la skill<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-        <a class="btn btn--secondary" href="#faretra">Guarda il PDF</a>
-      </div>
       <div class="shot-stage" aria-hidden="true">
         <div class="shot">
           <svg class="shot__bow" viewBox="0 0 200 300"><path class="shot__string"/><path class="shot__limb"/><rect class="shot__grip" x="127" y="138" width="9" height="24" rx="3"/></svg>
@@ -200,22 +248,108 @@
     </div>
   </section>
 
-  <section class="view" id="metodo" aria-labelledby="metodo-h">
-    <div class="wrap">
-      <h2 id="metodo-h">Tre passi, un PDF</h2>
-      <ol class="steps">
-        <li><img src="assets/icons/ui-user.svg" alt=""><h3>L'arco</h3><p>Il profilo vero: i lavori che la persona mostra, non quello che dichiara.</p></li>
-        <li><img src="assets/icons/ui-target.svg" alt=""><h3>Le frecce</h3><p>Chi assume adesso nella sua zona. Ogni contatto riaperto alla fonte.</p></li>
-        <li><img src="assets/icons/pdf2.svg" alt=""><h3>La faretra</h3><p>Un PDF con i contatti per fascia, la Top 5 e i messaggi pronti.</p></li>
-      </ol>
+  <!-- pinned-chapters: the four steps held on screen while the page scrolls; each step's panel changes beside them -->
+  <section class="section" id="metodo" style="--h: 2" data-moment="pinned-chapters" data-pc-min-height="440" aria-labelledby="metodo-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="metodo-h">Il metodo in quattro passi</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>L'arco: il profilo vero</h3>
+            <p>Legge i lavori che la persona mostra, non quello che dichiara. Ne escono le parole chiave delle ricerche.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="Il profilo della candidata con le competenze ricavate dai lavori mostrati">
+              <div class="ui ui-doc" aria-hidden="true">
+                <article class="ui-doc__page">
+                  <div class="ui-doc__label">profilo.md</div>
+                  <div class="ui-doc__title">Barista, Bologna</div>
+                  <div class="ui-doc__text">Dai video del suo profilo: <mark class="ui-doc__mark is-on">espresso e latte art</mark>, colazioni e banco veloce.</div>
+                  <div class="ui-doc__text">Parole chiave: barista, banco, caffetteria, latte art, specialty coffee.</div>
+                  <div class="ui-doc__text">Obiettivo: un posto fisso in zona, anche con un ruolo più alto.</div>
+                </article>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Le frecce: chi assume adesso</h3>
+            <p>Annunci, nuove aperture, bandi e decisori, dalle fonti gratuite. Ogni contatto riaperto alla fonte, con la data.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="La verifica dei contatti divisi per fascia: 12 contatti riaperti alla fonte">
+              <div class="ui ui-panel ui-term" aria-hidden="true">
+                <div class="ui-term__head"><span class="ui-dots"><i></i><i></i><i></i></span><span class="ui-term__title">cerca-lavoro</span><span class="ui-meta">fletcher</span><span class="ui-spacer"></span></div>
+                <div class="ui-term__screen"><div class="ui-term__track">
+                  <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/casi</span><span class="ui-term__sig">/</span><span class="ui-term__typed">verifica i contatti</span></div>
+                  <div class="ui-term__ln ui-term__log"><svg class="ui-term__tick" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">annunci attivi</span><span class="ui-term__n">fascia A</span><span class="ui-term__t">02/12</span></div>
+                  <div class="ui-term__ln ui-term__log"><svg class="ui-term__tick" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">nuove aperture</span><span class="ui-term__n">fascia B</span><span class="ui-term__t">02/12</span></div>
+                  <div class="ui-term__ln ui-term__log"><svg class="ui-term__tick" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">candidature spontanee</span><span class="ui-term__n">fascia C</span><span class="ui-term__t">02/12</span></div>
+                  <div class="ui-term__ln ui-term__gap"></div>
+                  <div class="ui-term__ln ui-term__sum"><span class="ui-term__key">Contatti</span><span class="ui-term__val">12 verificati</span><span class="ui-term__dim">alla fonte</span></div>
+                  <div class="ui-term__ln ui-term__done"><span class="ui-term__ok"><svg viewBox="0 0 16 16"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Fatto</b><span class="ui-term__dim">annunci scaduti tolti</span></div>
+                </div></div>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>La faretra: il PDF in mano</h3>
+            <p>Contatti in fasce A, B e C, la Top 5 con la prima mossa e i messaggi a nome del candidato.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="La lista di consegna della faretra, cinque voci completate">
+              <div class="ui ui-panel ui-checks" aria-hidden="true">
+                <div class="ui-checks__head"><div class="ui-title">Faretra del 02/12</div><span class="ui-spacer"></span><div class="ui-meta">5 di 5</div></div>
+                <div class="ui-checks__bar"><i style="--k:1"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Il profilo in breve</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">12 contatti per fascia</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Top 5 con la prima mossa</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Messaggi pronti da completare</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Consigli per la candidatura</span></li>
+                </ul>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Il centro: tira il candidato</h3>
+            <p>Fletcher non contatta nessuno. La persona sceglie, scrive e chiama, con i messaggi già pronti.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="La Top 5 con la prima mossa per ogni contatto">
+              <div class="ui ui-panel top5" aria-hidden="true">
+                <h5>Top 5 · prima mossa</h5>
+                <ol>
+                  <li class="is-on"><i>1</i><b>Catena di caffetterie, Bolognina</b><span>Candidatura dall'annuncio, oggi</span></li>
+                  <li><i>2</i><b>Caffè specialty, Santo Stefano</b><span>Curriculum e due foto dei cappuccini</span></li>
+                  <li><i>3</i><b>Nuova apertura, Navile</b><span>Messaggio diretto, poi una visita</span></li>
+                  <li><i>4</i><b>Bar pasticceria, Saragozza</b><span>Passare fra le 10 e le 11</span></li>
+                  <li><i>5</i><b>Sostituzione, Murri</b><span>Messaggio privato all'autore del post</span></li>
+                </ol>
+              </div>
+            </figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="view" id="fonti" aria-labelledby="fonti-h">
+    <div class="wrap fonti">
+      <div>
+        <h2 id="fonti-h">Fonti gratuite, solo dati pubblici</h2>
+        <p class="lede">Fletcher cerca dove cerca un selezionatore: annunci, mappe, profili, gruppi, albi e bandi.</p>
+        <ul class="rows">
+          <li><span class="rows__name">Costo</span><span class="rows__value">0 $ con le fonti gratuite</span></li>
+          <li><span class="rows__name">Apify</span><span class="rows__value">Solo con il tuo ok, e un tetto</span></li>
+          <li><span class="rows__name">LinkedIn</span><span class="rows__value">Letto a vista</span></li>
+          <li><span class="rows__name">Dei decisori</span><span class="rows__value">Solo lavoro pubblico</span></li>
+        </ul>
+      </div>
+      <div class="frame frame--split frame--lit" data-visual>
+        <div class="dg" data-diagram='{"layout":"hub","alt":"Fletcher cerca su Indeed, Google Maps, Instagram, Facebook, LinkedIn, PubMed e, solo con un ok, Apify.","center":{"label":"Fletcher","icon":"ui:target"},"spokes":[{"label":"Indeed","icon":"si:indeed"},{"label":"Google Maps","icon":"google-maps"},{"label":"Instagram","icon":"instagram"},{"label":"Facebook","icon":"facebook"},{"label":"LinkedIn","icon":"linkedin"},{"label":"PubMed","icon":"si:pubmed"},{"label":"Apify","icon":"logos:apify-icon"}]}'></div>
+      </div>
     </div>
   </section>
 
   <section class="view" id="faretra" aria-labelledby="faretra-h">
     <div class="wrap">
       <h2 id="faretra-h">La faretra</h2>
-      <p class="lede">Il PDF che il candidato tiene in mano: i contatti a sinistra, la scheda di ognuno a destra.</p>
-      <div class="ui app" role="img" aria-label="Il PDF dei contatti: l'elenco per fasce accanto alla scheda di una catena di caffetterie che apre il terzo locale in Bolognina">
+      <p class="lede">Il PDF che il candidato tiene in mano: i contatti per fascia, la Top 5 con la prima mossa e i messaggi pronti.</p>
+      <div class="btn-row faretra-cta"><a class="btn btn--secondary" href="esempio/faretra-esempio-barista-bologna.pdf">Apri il PDF di esempio</a><span class="faretra-nota">6 pagine · caso inventato</span></div>
+      <div class="ui app" role="img" aria-label="Il PDF dei contatti: l'elenco per fasce accanto alla scheda di una catena di caffetterie che apre il terzo locale in Bolognina" data-ui-pause-host>
         <div class="app__pane app__pane--list" aria-hidden="true">
           <div class="ui ui-panel ui-win">
             <div class="ui-win__bar">
@@ -225,7 +359,7 @@
             </div>
             <div class="ui-win__body">
               <nav class="ui-win__side">
-                <span class="ui-win__nav is-on">Tutti<em>128</em></span>
+                <span class="ui-win__nav is-on">Tutti<em>12</em></span>
                 <span class="ui-win__nav">Fascia A</span>
                 <span class="ui-win__nav">Fascia B</span>
                 <span class="ui-win__nav">Fascia C</span>
@@ -235,6 +369,7 @@
                 <ul class="ui-win__rows">
                   <li class="ui-win__row"><span class="ui-avatar" data-tone="1">CC</span><span class="ui-win__who">Catena di caffetterie</span><span class="ui-win__sub">Terzo locale, Bolognina</span><span class="ui-win__st">Fascia A</span></li>
                   <li class="ui-win__row"><span class="ui-avatar" data-tone="3">CS</span><span class="ui-win__who">Caffè specialty</span><span class="ui-win__sub">Annuncio, Santo Stefano</span><span class="ui-win__st">Fascia A</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="4">BP</span><span class="ui-win__who">Bar pasticceria</span><span class="ui-win__sub">Annuncio, Saragozza</span><span class="ui-win__st">Fascia A</span></li>
                   <li class="ui-win__row"><span class="ui-avatar" data-tone="2">NA</span><span class="ui-win__who">Nuova apertura</span><span class="ui-win__sub">In allestimento, Navile</span><span class="ui-win__st is-you">Fascia B</span></li>
                   <li class="ui-win__row"><span class="ui-avatar" data-tone="5">CP</span><span class="ui-win__who">Cerca personale</span><span class="ui-win__sub">Gruppo di settore</span><span class="ui-win__st is-you">Fascia B</span></li>
                   <li class="ui-win__row"><span class="ui-avatar" data-tone="1">TO</span><span class="ui-win__who">Torrefazione</span><span class="ui-win__sub">4,7 su Maps, Porto</span><span class="ui-win__st is-done">Fascia C</span></li>
@@ -244,19 +379,33 @@
             </div>
           </div>
         </div>
-        <div class="app__pane app__pane--open" aria-hidden="true">
-          <div class="ui ui-doc">
+        <div class="app__pane app__pane--open" aria-hidden="true" data-ui-loop>
+          <div class="ui ui-doc" data-ui="doc">
             <article class="ui-doc__page">
               <div class="ui-doc__label">Scheda contatto · Fascia A</div>
               <div class="ui-doc__title">Catena di caffetterie, terzo locale in Bolognina</div>
               <div class="ui-doc__text">Cerca una barista per il banco: <mark class="ui-doc__mark is-on">annuncio del 1° dicembre</mark>, ancora aperto il giorno dopo.</div>
+              <div class="ui-doc__text">Ha due locali aperti. <mark class="ui-doc__mark" data-kind="Segnale B" data-msg="Nuova apertura: chi entra ora può crescere." data-where="Annuncio e profilo della catena">Il terzo apre a gennaio</mark>, in Bolognina.</div>
               <div class="ui-doc__text">Perché fa per lei: espresso, latte art e colazioni, gli stessi lavori che mostra sul suo profilo.</div>
-              <div class="ui-doc__text">Prima mossa: candidatura dall'annuncio entro 48 ore, poi una visita con il CV in mano.</div>
+              <div class="ui-doc__text">Prima mossa: candidatura dall'annuncio oggi, poi un caffè in uno dei due locali aperti, con il CV in mano.</div>
               <div class="ui-doc__text">Fonte: Indeed, verificato il 02/12.</div>
             </article>
+            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Fonte</span></div>
+              <div class="ui-doc__msg" data-doc-msg>Annuncio riaperto alla fonte: attivo.</div>
+              <div class="ui-doc__where" data-doc-where>Indeed, verificato il 02/12</div>
+            </aside>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- word-highlight: the first case, one statement that lights up word by word as it scrolls -->
+  <section class="section statement" id="caso" data-moment="word-highlight" aria-label="Il primo caso">
+    <div class="wrap">
+      <p class="t-label">Il primo caso</p>
+      <p class="mo-wh__text">Il primo candidato cercava un posto da dipendente. Due settimane dopo la consegna è entrato come formatore in una catena che apriva un locale nuovo. Da allora, nella Top 5, <strong>le nuove aperture</strong> pesano quanto la paga.</p>
     </div>
   </section>
 
@@ -264,13 +413,14 @@
     <div class="wrap install">
       <div>
         <h2 id="installa-h">Installa Fletcher</h2>
-        <p class="lede">Copia la cartella tra le tue skill, apri Claude Code e scrivi chi, che ruolo e dove. Costo: 0 $ con le fonti gratuite.</p>
+        <p class="lede">Scarica il repository, copia la cartella <code>fletcher</code> tra le tue skill, apri Claude Code e scrivi chi, che ruolo e dove. Costo: 0 $ con le fonti gratuite.</p>
       </div>
       <div class="ui ui-panel ui-term install-code" role="img" aria-label="I comandi per installare e lanciare Fletcher">
         <div class="ui-term__head" aria-hidden="true"><span class="ui-dots"><i></i><i></i><i></i></span><span class="ui-term__title">terminale</span><span class="ui-spacer"></span></div>
         <div class="ui-term__screen" aria-hidden="true"><div class="ui-term__track">
           <div class="ui-term__ln"><span class="c"># 1. la skill tra le tue skill</span></div>
-          <div class="ui-term__ln ui-term__cmd"><span class="ui-term__sig">$</span><span class="ui-term__typed">cp -r fletcher ~/.claude/skills/</span></div>
+          <div class="ui-term__ln ui-term__cmd"><span class="ui-term__sig">$</span><span class="ui-term__typed">git clone https://github.com/fracabu/fletcher-skill</span></div>
+          <div class="ui-term__ln ui-term__cmd"><span class="ui-term__sig">$</span><span class="ui-term__typed">cp -r fletcher-skill/fletcher ~/.claude/skills/</span></div>
           <div class="ui-term__ln"><span class="c"># 2. Claude Code in una cartella di lavoro</span></div>
           <div class="ui-term__ln ui-term__cmd"><span class="ui-term__sig">$</span><span class="ui-term__typed">mkdir cerca-lavoro &amp;&amp; cd cerca-lavoro &amp;&amp; claude</span></div>
           <div class="ui-term__ln"><span class="c"># 3. il primo caso</span></div>
@@ -284,13 +434,14 @@
 
 <footer class="foot">
   <div class="wrap">
-    <span>Fletcher · licenza MIT</span>
+    <span>Fletcher · <span class="foot__by">sviluppata da <a class="foot__cc" href="https://www.codecraft.it/" aria-label="codecraft, codecraft.it"><svg class="cc-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134.9 30" width="134.9" height="30" aria-hidden="true"><g transform="scale(0.38462) translate(-6 -14)"><path d="M8 44V30Q40 18 74 16V30H92V44Z M8 90V50H92V90Z M13 90V68A10 10 0 0 1 33 68V90Z M40 90V68A10 10 0 0 1 60 68V90Z" fill="currentColor" fill-rule="evenodd"/><path d="M67 90V68A10 10 0 0 1 87 68V90Z" fill="#FF7511"/></g><path d="M49.34 22.56Q48.03 22.56 47.04 21.95Q46.05 21.35 45.51 20.24Q44.97 19.14 44.97 17.67Q44.97 16.19 45.51 15.1Q46.05 14 47.04 13.39Q48.03 12.77 49.34 12.77Q50.41 12.77 51.25 13.17Q52.09 13.57 52.64 14.32Q53.19 15.08 53.37 16.14L51.55 16.25Q51.35 15.36 50.77 14.89Q50.19 14.41 49.35 14.41Q48.17 14.41 47.5 15.28Q46.82 16.15 46.82 17.67Q46.82 19.18 47.5 20.05Q48.17 20.92 49.35 20.92Q50.19 20.92 50.8 20.42Q51.41 19.92 51.6 18.93L53.43 19.05Q53.25 20.11 52.69 20.9Q52.13 21.69 51.27 22.12Q50.41 22.56 49.34 22.56ZM59.69 22.56Q58.38 22.56 57.41 21.96Q56.43 21.36 55.9 20.26Q55.36 19.15 55.36 17.67Q55.36 16.17 55.9 15.07Q56.43 13.97 57.41 13.37Q58.38 12.77 59.69 12.77Q60.99 12.77 61.96 13.37Q62.94 13.97 63.48 15.07Q64.02 16.17 64.02 17.67Q64.02 19.15 63.48 20.26Q62.94 21.36 61.96 21.96Q60.99 22.56 59.69 22.56ZM59.69 20.92Q60.86 20.92 61.51 20.06Q62.16 19.2 62.16 17.66Q62.16 16.13 61.51 15.27Q60.86 14.41 59.69 14.41Q58.51 14.41 57.86 15.27Q57.22 16.13 57.22 17.66Q57.22 19.2 57.86 20.06Q58.51 20.92 59.69 20.92ZM69.51 22.56Q68.31 22.56 67.43 21.97Q66.55 21.37 66.08 20.28Q65.6 19.18 65.6 17.67Q65.6 16.15 66.08 15.05Q66.55 13.96 67.43 13.37Q68.31 12.77 69.51 12.77Q70.28 12.77 70.9 13.06Q71.51 13.34 71.92 13.78Q72.33 14.22 72.48 14.72L72.3 15.1V9.85H74.08V22.35H72.43L72.33 20.11L72.58 20.42Q72.38 21.05 71.94 21.54Q71.51 22.02 70.89 22.29Q70.28 22.56 69.51 22.56ZM69.8 20.92Q70.57 20.92 71.13 20.53Q71.7 20.13 72 19.4Q72.3 18.67 72.3 17.67Q72.3 16.64 72 15.91Q71.7 15.18 71.13 14.8Q70.56 14.41 69.77 14.41Q68.69 14.41 68.08 15.27Q67.46 16.13 67.46 17.67Q67.46 19.19 68.08 20.05Q68.69 20.92 69.8 20.92ZM80.89 22.56Q79.57 22.56 78.59 21.96Q77.62 21.36 77.08 20.26Q76.55 19.15 76.55 17.67Q76.55 16.19 77.08 15.1Q77.61 14 78.57 13.39Q79.54 12.77 80.83 12.77Q82.08 12.77 83.03 13.36Q83.98 13.95 84.53 15.05Q85.07 16.15 85.07 17.69V18.19H78.4Q78.49 19.54 79.15 20.23Q79.81 20.92 80.91 20.92Q81.74 20.92 82.28 20.53Q82.83 20.13 83.04 19.49L84.9 19.63Q84.49 20.95 83.45 21.76Q82.41 22.56 80.89 22.56ZM78.41 16.78H83.13Q83.03 15.56 82.41 14.99Q81.78 14.41 80.83 14.41Q79.85 14.41 79.21 15.01Q78.58 15.61 78.41 16.78Z" fill="currentColor" opacity=".62"/><path d="M92.92 22.61Q91.02 22.61 89.68 21.95Q88.34 21.29 87.62 19.94Q86.91 18.59 86.91 16.55Q86.91 14.48 87.63 13.14Q88.35 11.8 89.69 11.14Q91.03 10.48 92.92 10.48Q94.17 10.48 95.22 10.76Q96.26 11.05 97.04 11.64Q97.81 12.23 98.23 13.13Q98.65 14.04 98.65 15.28H95.1Q95.1 14.54 94.85 14.05Q94.6 13.57 94.11 13.34Q93.62 13.1 92.9 13.1Q92.07 13.1 91.55 13.45Q91.03 13.8 90.79 14.48Q90.54 15.16 90.54 16.16V16.97Q90.54 17.95 90.79 18.63Q91.05 19.31 91.59 19.66Q92.13 20 93 20Q93.73 20 94.23 19.76Q94.72 19.53 94.99 19.03Q95.25 18.53 95.25 17.8H98.65Q98.65 19.01 98.23 19.92Q97.81 20.83 97.04 21.43Q96.27 22.02 95.22 22.32Q94.17 22.61 92.92 22.61ZM99.82 22.35V10.75H102.79L103.05 12.54H103.2Q103.46 11.93 103.85 11.47Q104.24 11 104.79 10.74Q105.35 10.48 106.04 10.48Q106.44 10.48 106.77 10.55Q107.09 10.63 107.25 10.71V13.86H106.11Q105.42 13.86 104.91 14.05Q104.4 14.24 104.07 14.61Q103.74 14.99 103.58 15.54Q103.42 16.1 103.42 16.82V22.35ZM110.9 22.61Q110.18 22.61 109.49 22.47Q108.8 22.32 108.23 21.96Q107.67 21.6 107.34 20.97Q107 20.33 107 19.36Q107 18.11 107.54 17.31Q108.07 16.51 109.07 16.07Q110.07 15.62 111.48 15.45Q112.9 15.27 114.66 15.27V14.53Q114.66 14.03 114.47 13.69Q114.27 13.35 113.88 13.16Q113.49 12.97 112.86 12.97Q112.28 12.97 111.86 13.11Q111.43 13.25 111.21 13.5Q111 13.75 111 14.1V14.29H107.47Q107.44 14.19 107.44 14.11Q107.44 14.02 107.44 13.9Q107.44 12.87 108.09 12.1Q108.74 11.33 109.96 10.91Q111.18 10.49 112.88 10.49Q114.48 10.49 115.69 10.88Q116.9 11.27 117.58 12.09Q118.27 12.91 118.27 14.22V19.18Q118.27 19.56 118.47 19.78Q118.68 19.99 119 19.99H119.75V22.21Q119.51 22.34 118.99 22.47Q118.47 22.6 117.75 22.6Q117.01 22.6 116.44 22.42Q115.88 22.24 115.52 21.9Q115.15 21.56 115.01 21.1H114.87Q114.44 21.54 113.88 21.88Q113.31 22.23 112.58 22.42Q111.85 22.61 110.9 22.61ZM112.24 20.13Q112.76 20.13 113.21 19.97Q113.65 19.81 113.98 19.54Q114.3 19.26 114.48 18.87Q114.66 18.48 114.66 18.02V17.24Q113.4 17.24 112.5 17.42Q111.6 17.59 111.12 17.96Q110.64 18.33 110.64 18.92Q110.64 19.34 110.84 19.61Q111.05 19.88 111.41 20Q111.77 20.13 112.24 20.13ZM120.64 22.35V13.37H118.99V10.75H120.64V9.82Q120.64 8.6 121.05 7.8Q121.46 6.99 122.27 6.59Q123.08 6.19 124.28 6.19Q124.61 6.19 125.01 6.24Q125.4 6.29 125.78 6.38Q126.16 6.46 126.42 6.56V8.81H125.37Q124.75 8.81 124.5 9.08Q124.25 9.34 124.25 9.9V10.75H126.42V13.37H124.25V22.35ZM130.84 22.61Q129.71 22.61 128.93 22.27Q128.15 21.92 127.76 21.24Q127.37 20.57 127.37 19.6V13.37H125.85V10.75H127.5L128.23 7.36H130.98V10.75H133.23V13.37H130.98V18.73Q130.98 19.34 131.22 19.67Q131.46 19.99 132.09 19.99H133.23V22.24Q132.94 22.34 132.51 22.42Q132.08 22.51 131.64 22.56Q131.2 22.61 130.84 22.61Z" fill="currentColor"/></svg></a></span> · licenza MIT · <a href="https://github.com/fracabu/fletcher-skill">codice su GitHub</a></span>
     <span>I nomi dei prodotti sono marchi dei rispettivi proprietari</span>
   </div>
 </footer>
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
 <script type="module" src="assets/shot/shot3d.js"></script>
 </body>
 </html>
