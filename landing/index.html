@@ -351,7 +351,7 @@
                 <span class="ui-win__nav">Fascia A</span>
                 <span class="ui-win__nav">Fascia B</span>
                 <span class="ui-win__nav">Fascia C</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Top 5</span>
+                <span class="ui-win__nav">Top 5</span>
               </nav>
               <div class="ui-win__main">
                 <ul class="ui-win__rows">
@@ -406,12 +406,12 @@
       <div class="ui ui-panel ui-term install-code" role="img" aria-label="I comandi per installare e lanciare Fletcher">
         <div class="ui-term__head" aria-hidden="true"><span class="ui-dots"><i></i><i></i><i></i></span><span class="ui-term__title">terminale</span><span class="ui-spacer"></span></div>
         <div class="ui-term__screen" aria-hidden="true"><div class="ui-term__track">
-          <div class="ui-term__ln"><span class="c"># 1. la skill tra le tue skill</span></div>
+          <div class="ui-term__ln"><span class="c">1. La skill tra le tue skill</span></div>
           <div class="ui-term__ln ui-term__cmd"><span class="ui-term__sig">$</span><span class="ui-term__typed">git clone https://github.com/fracabu/fletcher-skill</span></div>
           <div class="ui-term__ln ui-term__cmd"><span class="ui-term__sig">$</span><span class="ui-term__typed">cp -r fletcher-skill/fletcher ~/.claude/skills/</span></div>
-          <div class="ui-term__ln"><span class="c"># 2. Claude Code in una cartella di lavoro</span></div>
+          <div class="ui-term__ln"><span class="c">2. Claude Code in una cartella di lavoro</span></div>
           <div class="ui-term__ln ui-term__cmd"><span class="ui-term__sig">$</span><span class="ui-term__typed">mkdir cerca-lavoro &amp;&amp; cd cerca-lavoro &amp;&amp; claude</span></div>
-          <div class="ui-term__ln"><span class="c"># 3. il primo caso</span></div>
+          <div class="ui-term__ln"><span class="c">3. Il primo caso</span></div>
           <div class="ui-term__ln ui-term__cmd"><span class="ui-term__sig">&gt;</span><span class="ui-term__typed">/fletcher Giulia, barista, Bologna</span></div>
         </div></div>
       </div>
@@ -431,5 +431,14 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
 <script type="module" src="assets/shot/shot3d.js"></script>
+<script>
+/* the logo goes back to the top without writing #top in the address bar */
+document.querySelector('.nav__logo').addEventListener('click', e => {
+  e.preventDefault();
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+});
+</script>
 </body>
 </html>
